@@ -1,0 +1,1 @@
+// Loads and manages data from JSON files or APIs.

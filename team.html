@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MLB Team</title>
+
+  <style>
+    .player-placeholder {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: #223a5f;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1em;
+      margin: 0 auto 10px auto;
+      text-align: center;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .player-headshot {
+      width: 120px;
+      border-radius: 50%;
+      margin-bottom: 10px;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .team-layout {
+      display: flex;
+      gap: 30px;
+      justify-content: center;
+      margin-top: 30px;
+      align-items: flex-start;
+    }
+
+    .left-panel {
+      width: 450px;
+    }
+
+    .right-panel {
+      width: 350px;
+    }
+
+    @media (max-width: 900px) {
+      .team-layout {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .left-panel,
+      .right-panel {
+        width: 100%;
+        max-width: 500px;
+      }
+    }
+
+    .player-stats-details {
+      text-align: left;
+      font-size: 1.13em;
+      line-height: 1.7;
+      margin-top: 18px;
+      margin-bottom: 8px;
+      color: #111827;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #1e3a5f;
+      color: white;
+      text-align: center;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      color: black;
+      padding: 20px;
+      border-radius: 12px;
+      max-width: 500px;
+      margin: 20px auto;
+    }
+
+    input {
+      padding: 10px;
+      width: 80%;
+      margin-top: 10px;
+    }
+
+    .player-result {
+      cursor: pointer;
+      padding: 8px 6px;
+      border-bottom: 1px solid #eee;
+      color: #111827;
+      text-align: left;
+    }
+
+    .player-result:hover {
+      background: #eee;
+    }
+
+    button {
+      margin: 10px;
+      padding: 10px 15px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<button onclick="goBack()">← Back to Teams</button>
+
+<div class="container">
+  <div id="teamHero"></div>
+
+  <div class="team-layout">
+    <div class="left-panel">
+      <div id="teamStatsContent" class="card"></div>
+    </div>
+    <div class="right-panel">
+      <div class="card" id="playerSearchCard">
+        <h3>Player Search</h3>
+        <input id="playerSearch" placeholder="Search players..." />
+        <div id="playerResults"></div>
+        <div id="playerStats"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="data/mlbTeams.js"></script>
+<script src="scripts/statsService.js"></script>
+
+<script>
+function goBack() {
+  window.location.href = "index.html";
+}
+
+window.addEventListener('DOMContentLoaded', async function () {
+  try {
+    const worldSeriesData = {
+      nyy: { wins: 27, appearances: 40 },
+      bos: { wins: 9, appearances: 14 },
+      tor: { wins: 2, appearances: 2 },
+      bal: { wins: 3, appearances: 7 },
+      tb: { wins: 0, appearances: 2 },
+      chw: { wins: 3, appearances: 6 },
+      cle: { wins: 2, appearances: 6 },
+      det: { wins: 4, appearances: 11 },
+      kc: { wins: 2, appearances: 4 },
+      min: { wins: 3, appearances: 6 },
+      hou: { wins: 2, appearances: 5 },
+      sea: { wins: 0, appearances: 0 },
+      oak: { wins: 9, appearances: 14 },
+      tex: { wins: 1, appearances: 3 },
+      laa: { wins: 1, appearances: 1 },
+      atl: { wins: 4, appearances: 10 },
+      phi: { wins: 2, appearances: 8 },
+      nym: { wins: 2, appearances: 5 },
+      mia: { wins: 2, appearances: 2 },
+      wsh: { wins: 1, appearances: 1 },
+      mil: { wins: 0, appearances: 1 },
+      stl: { wins: 11, appearances: 19 },
+      chc: { wins: 3, appearances: 11 },
+      pit: { wins: 5, appearances: 7 },
+      cin: { wins: 5, appearances: 9 },
+      lad: { wins: 7, appearances: 21 },
+      sfg: { wins: 8, appearances: 20 },
+      sd: { wins: 0, appearances: 2 },
+      ari: { wins: 1, appearances: 2 },
+      col: { wins: 0, appearances: 1 }
+    };
+
+    if (typeof mlbTeams === "undefined" || typeof MLBStatsService === "undefined") {
+      throw new Error("Required JS files not loaded");
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const teamAbbr = params.get('team');
+
+    const team = mlbTeams.find(t => t.abbr === teamAbbr);
+    if (!team) throw new Error("Team not found");
+
+    document.getElementById('teamHero').innerHTML = `
+      <div style="display:flex;flex-direction:column;align-items:center;">
+        <img src="https://a.espncdn.com/i/teamlogos/mlb/500/${team.abbr}.png" style="width:100px;margin-bottom:18px;display:block;" alt="${team.name} logo">
+        <h1>${team.name}</h1>
+        <p>${team.city} — ${team.division}</p>
+      </div>
+    `;
+
+    const [apiTeams, standings] = await Promise.all([
+      MLBStatsService.fetchTeams(),
+      MLBStatsService.fetchStandings()
+    ]);
+
+    let teams = MLBStatsService.matchTeams(apiTeams, mlbTeams);
+    teams = MLBStatsService.matchStandings(standings, teams);
+
+    const thisTeam = teams.find(t => t.abbr === teamAbbr);
+    if (!thisTeam) throw new Error("Matched team not found");
+
+    const stats = await MLBStatsService.getTeamStats(thisTeam);
+    const ws = worldSeriesData[team.abbr] || { wins: 0, appearances: 0 };
+
+    document.getElementById('teamStatsContent').innerHTML = `
+      <h3>2025 Team Stats</h3>
+      <p>Record: ${stats.record}</p>
+      <p>Win %: ${stats.winPct}</p>
+      <p>Runs: ${stats.runsScored}</p>
+      <p>ERA: ${stats.era}</p>
+
+      <h3>Franchise History</h3>
+      <p>🏆 Wins: ${ws.wins}</p>
+      <p>📊 Appearances: ${ws.appearances}</p>
+    `;
+
+    const playerSearch = document.getElementById("playerSearch");
+    const playerResults = document.getElementById("playerResults");
+    const playerStats = document.getElementById("playerStats");
+
+    let roster = [];
+    let filteredResults = [];
+
+    async function fetchRoster(teamId) {
+      const res = await fetch(`https://statsapi.mlb.com/api/v1/teams/${teamId}/roster`);
+      const data = await res.json();
+      roster = data.roster || [];
+    }
+
+    function searchPlayers(query) {
+      const q = query.trim().toLowerCase();
+
+      if (!q) {
+        filteredResults = [];
+        playerResults.innerHTML = "";
+        return;
+      }
+
+      filteredResults = roster.filter(p =>
+        p.person?.fullName?.toLowerCase().includes(q)
+      );
+
+      playerResults.innerHTML = filteredResults.length
+        ? filteredResults.map((p, i) => `
+            <div class="player-result" data-index="${i}">
+              ${p.person.fullName}
+            </div>
+          `).join("")
+        : "No players found";
+    }
+
+    async function showPlayerStats(player) {
+      const isPitcher = player.position.abbreviation === "P";
+
+      const res = await fetch(
+        `https://statsapi.mlb.com/api/v1/people/${player.person.id}/stats?stats=season&season=2025&group=${isPitcher ? "pitching" : "hitting"}`
+      );
+      const data = await res.json();
+      const stat = data.stats?.[0]?.splits?.[0]?.stat || {};
+
+      const headshotUrl = `https://img.mlbstatic.com/mlb-photos/image/upload/w_213,q_100/v1/people/${player.person.id}/headshot/67/current`;
+
+      let html = `
+        <img 
+          src="${headshotUrl}" 
+          class="player-headshot" 
+          alt="${player.person.fullName} headshot"
+          onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';"
+        >
+        <div class="player-placeholder" style="display:none;">
+          ${player.person.fullName.split(" ").map(n => n[0]).join("")}
+        </div>
+      `;
+
+      html += `<h4 style="margin-bottom:10px;text-align:center;color:#111827;">${player.person.fullName}</h4>`;
+      html += `<div class="player-stats-details">`;
+      html += `<div><strong>Position:</strong> ${player.position.abbreviation}</div>`;
+
+      if (isPitcher) {
+        html += `<div><strong>ERA:</strong> ${stat.era ?? 0}</div>`;
+        html += `<div><strong>Wins:</strong> ${stat.wins ?? 0}</div>`;
+        html += `<div><strong>Losses:</strong> ${stat.losses ?? 0}</div>`;
+        html += `<div><strong>Strikeouts:</strong> ${stat.strikeOuts ?? 0}</div>`;
+        html += `<div><strong>WHIP:</strong> ${stat.whip ?? 0}</div>`;
+        html += `<div><strong>Innings Pitched:</strong> ${stat.inningsPitched ?? 0}</div>`;
+        html += `<div><strong>Saves:</strong> ${stat.saves ?? 0}</div>`;
+      } else {
+        html += `<div><strong>AVG:</strong> ${stat.avg ?? 0}</div>`;
+        html += `<div><strong>HR:</strong> ${stat.homeRuns ?? 0}</div>`;
+        html += `<div><strong>RBI:</strong> ${stat.rbi ?? 0}</div>`;
+        html += `<div><strong>Hits:</strong> ${stat.hits ?? 0}</div>`;
+        html += `<div><strong>OPS:</strong> ${stat.ops ?? 0}</div>`;
+        html += `<div><strong>Runs:</strong> ${stat.runs ?? 0}</div>`;
+        html += `<div><strong>Stolen Bases:</strong> ${stat.stolenBases ?? 0}</div>`;
+      }
+
+      html += `</div>`;
+      playerStats.innerHTML = html;
+
+      playerResults.innerHTML = "";
+      playerSearch.value = "";
+      filteredResults = [];
+    }
+
+    playerSearch.addEventListener("input", e => {
+      searchPlayers(e.target.value);
+    });
+
+    playerSearch.addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        searchPlayers(e.target.value);
+      }
+    });
+
+    playerResults.addEventListener("click", e => {
+      const item = e.target.closest(".player-result");
+      if (!item) return;
+
+      const i = Number(item.dataset.index);
+      const selectedPlayer = filteredResults[i];
+
+      if (selectedPlayer) {
+        showPlayerStats(selectedPlayer);
+      }
+    });
+
+    await fetchRoster(thisTeam.id);
+
+  } catch (e) {
+    console.error("CRASH:", e);
+    document.body.innerHTML = "<h2 style='color:red;'>App crashed. Open console.</h2>";
+  }
+});
+</script>
+
+</body>
+</html>

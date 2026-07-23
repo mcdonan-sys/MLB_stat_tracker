@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Baseball Central</title>
+	<link rel="stylesheet" href="styles/main.css">
+	<style>
+		.center-container {
+			background: white;
+			border-radius: 12px;
+			padding: 30px;
+			max-width: 900px;
+			margin: 40px auto;
+			width: 90%;
+			text-align: center;
+			color: #1f2937;
+			box-shadow: 0 2px 16px rgba(30,58,95,0.08);
+		}
+		.center-container h1 {
+			font-size: 2.8rem;
+			font-weight: bold;
+			letter-spacing: 1px;
+			margin: 0 0 12px 0;
+			color: #111827;
+		}
+		.center-container p {
+			color: #4b5563;
+			font-size: 1.15rem;
+			margin-bottom: 18px;
+		}
+	</style>
+</head>
+<body>
+	<!-- Navbar removed as requested -->
+
+		<!-- Hero/Header Section -->
+		<div class="center-container">
+			<h1>Baseball Central</h1>
+			<p>Explore all 30 MLB teams, grouped by division. Click a team to view details!</p>
+			<div class="search-bar">
+				<input type="text" id="searchInput" placeholder="Search teams...">
+			</div>
+			<button style="margin-top:18px;padding:10px 22px;background:#1e3a5f;color:#fff;border:none;border-radius:7px;font-size:1.1em;cursor:pointer;box-shadow:0 2px 8px rgba(30,58,95,0.13);transition:background 0.2s;" onclick="window.location.href='standings.html'">
+				View Standings
+			</button>
+		</div>
+
+	<!-- MLB Divisions Section -->
+	<section class="divisions-section" id="divisionsSection">
+		<!-- Division groups will be injected here by JS -->
+	</section>
+
+	<!-- Footer -->
+	<footer>
+		<p>&copy; 2026 Baseball Central. All rights reserved.</p>
+	</footer>
+
+		<script>
+		document.addEventListener('DOMContentLoaded', function() {
+			// MLB teams with division info and ESPN logo format
+			const mlbTeams = [
+				// AL East
+				{ name: "Baltimore Orioles", city: "Baltimore", abbr: "bal", division: "AL East" },
+				{ name: "Boston Red Sox", city: "Boston", abbr: "bos", division: "AL East" },
+				{ name: "New York Yankees", city: "New York", abbr: "nyy", division: "AL East" },
+				{ name: "Tampa Bay Rays", city: "St. Petersburg", abbr: "tb", division: "AL East" },
+				{ name: "Toronto Blue Jays", city: "Toronto", abbr: "tor", division: "AL East" },
+				// AL Central
+				{ name: "Chicago White Sox", city: "Chicago", abbr: "cws", division: "AL Central" },
+				{ name: "Cleveland Guardians", city: "Cleveland", abbr: "cle", division: "AL Central" },
+				{ name: "Detroit Tigers", city: "Detroit", abbr: "det", division: "AL Central" },
+				{ name: "Kansas City Royals", city: "Kansas City", abbr: "kc", division: "AL Central" },
+				{ name: "Minnesota Twins", city: "Minneapolis", abbr: "min", division: "AL Central" },
+				// AL West
+				{ name: "Houston Astros", city: "Houston", abbr: "hou", division: "AL West" },
+				{ name: "Los Angeles Angels", city: "Anaheim", abbr: "laa", division: "AL West" },
+				{ name: "Oakland Athletics", city: "Oakland", abbr: "oak", division: "AL West" },
+				{ name: "Seattle Mariners", city: "Seattle", abbr: "sea", division: "AL West" },
+				{ name: "Texas Rangers", city: "Arlington", abbr: "tex", division: "AL West" },
+				// NL East
+				{ name: "Atlanta Braves", city: "Atlanta", abbr: "atl", division: "NL East" },
+				{ name: "Miami Marlins", city: "Miami", abbr: "mia", division: "NL East" },
+				{ name: "New York Mets", city: "New York", abbr: "nym", division: "NL East" },
+				{ name: "Philadelphia Phillies", city: "Philadelphia", abbr: "phi", division: "NL East" },
+				{ name: "Washington Nationals", city: "Washington", abbr: "wsh", division: "NL East" },
+				// NL Central
+				{ name: "Chicago Cubs", city: "Chicago", abbr: "chc", division: "NL Central" },
+				{ name: "Cincinnati Reds", city: "Cincinnati", abbr: "cin", division: "NL Central" },
+				{ name: "Milwaukee Brewers", city: "Milwaukee", abbr: "mil", division: "NL Central" },
+				{ name: "Pittsburgh Pirates", city: "Pittsburgh", abbr: "pit", division: "NL Central" },
+				{ name: "St. Louis Cardinals", city: "St. Louis", abbr: "stl", division: "NL Central" },
+				// NL West
+				{ name: "Arizona Diamondbacks", city: "Phoenix", abbr: "ari", division: "NL West" },
+				{ name: "Colorado Rockies", city: "Denver", abbr: "col", division: "NL West" },
+				{ name: "Los Angeles Dodgers", city: "Los Angeles", abbr: "lad", division: "NL West" },
+				{ name: "San Diego Padres", city: "San Diego", abbr: "sd", division: "NL West" },
+				{ name: "San Francisco Giants", city: "San Francisco", abbr: "sf", division: "NL West" }
+			];
+
+			function renderTeamCard(team) {
+				const card = document.createElement('div');
+				card.className = 'team-card';
+				const logoUrl = `https://a.espncdn.com/i/teamlogos/mlb/500/${team.abbr}.png`;
+				card.innerHTML = `
+					<div class="team-logo-wrapper">
+						<img src="${logoUrl}" alt="${team.name} Logo" onerror="this.onerror=null;this.style.display='none';this.parentNode.innerHTML='<span style='font-size:0.9rem;color:#888;display:flex;align-items:center;justify-content:center;height:100%;'>No Logo</span>';" />
+					</div>
+					<h3>${team.name}</h3>
+					<div class="team-division-label">${team.division}</div>
+				`;
+				card.tabIndex = 0;
+				card.setAttribute('role', 'button');
+				card.onclick = () => window.location.href = `team.html?team=${team.abbr}`;
+				return card;
+			}
+
+			function renderLeagues(teams) {
+				const leagues = {
+					'American League': ["AL East", "AL Central", "AL West"],
+					'National League': ["NL East", "NL Central", "NL West"]
+				};
+				const section = document.getElementById('divisionsSection');
+				section.innerHTML = '';
+				Object.entries(leagues).forEach(([league, divisions]) => {
+					const leagueBlock = document.createElement('div');
+					leagueBlock.className = 'league-block';
+					leagueBlock.innerHTML = `<h2 class="league-header">${league}</h2>`;
+					divisions.forEach(division => {
+						const divisionTeams = teams.filter(t => t.division === division);
+						if (divisionTeams.length === 0) return;
+						const divisionBlock = document.createElement('div');
+						divisionBlock.className = 'division-block';
+						divisionBlock.innerHTML = `<h3 class="division-header">${division}</h3>`;
+						const grid = document.createElement('div');
+						grid.className = 'teams-league-grid';
+						divisionTeams.forEach(team => {
+							grid.appendChild(renderTeamCard(team));
+						});
+						divisionBlock.appendChild(grid);
+						leagueBlock.appendChild(divisionBlock);
+					});
+					section.appendChild(leagueBlock);
+				});
+			}
+
+			// Initial render
+			renderLeagues(mlbTeams);
+
+			// Search filter (filters across all teams)
+			document.getElementById('searchInput').addEventListener('input', function(e) {
+				const filter = e.target.value.toLowerCase();
+				const filtered = mlbTeams.filter(team =>
+					team.name.toLowerCase().includes(filter) ||
+					team.city.toLowerCase().includes(filter)
+				);
+				renderLeagues(filtered);
+			});
+		});
+		</script>
+</body>
+</html>

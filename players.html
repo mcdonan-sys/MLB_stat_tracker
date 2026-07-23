@@ -1,0 +1,49 @@
+<!-- NEW FILE: players.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Player Search | MLB Stat Tracker</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <style>
+    .player-search-container { max-width: 700px; margin: 2.5rem auto 0 auto; padding: 1.5rem; background: rgba(255,255,255,0.98); border-radius: 18px; box-shadow: 0 4px 24px rgba(10,35,66,0.13); }
+    .player-search-bar { width: 100%; padding: 0.7rem 1rem; border-radius: 8px; border: 1px solid #dbeafe; font-size: 1.1rem; margin-bottom: 1.5rem; }
+    .player-list { display: flex; flex-direction: column; gap: 1.1rem; }
+    .player-card { display: flex; align-items: center; justify-content: space-between; background: #f6f8fa; border-radius: 10px; padding: 1rem 1.2rem; box-shadow: 0 1px 4px rgba(10,35,66,0.07); }
+    .player-info { display: flex; flex-direction: column; }
+    .player-name { font-weight: 700; font-size: 1.1rem; color: #0a2342; }
+    .player-team { color: #41729f; font-size: 0.98rem; }
+    .player-pos { color: #0a2342; font-size: 0.98rem; }
+    .player-stats { font-size: 0.98rem; color: #222; margin-top: 0.2rem; }
+    .favorite-btn { background: none; border: none; font-size: 1.5rem; color: #eab308; cursor: pointer; margin-left: 1.2rem; transition: transform 0.13s; }
+    .favorite-btn.favorited { color: #f59e42; transform: scale(1.2); }
+    .favorite-btn:hover { color: #fbbf24; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="navbar-logo" onclick="window.location.href='index.html'" style="cursor:pointer">MLB Stat Tracker</div>
+      <ul class="navbar-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#divisionsSection">Teams</a></li>
+        <li><a href="players.html" class="active">Players</a></li>
+        <li><a href="favorites.html">Favorites</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <div class="player-search-container">
+      <input type="text" id="playerSearchInput" class="player-search-bar" placeholder="Search players by name, team, or position...">
+      <div class="player-list" id="playerList"></div>
+    </div>
+  </main>
+  <footer>
+    <p>&copy; 2026 MLB Stat Tracker. All rights reserved.</p>
+  </footer>
+  <script src="data/players.js"></script>
+  <script src="scripts/favorites.js"></script>
+  <script src="scripts/player-search.js"></script>
+</body>
+</html>

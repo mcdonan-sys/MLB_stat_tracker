@@ -1,0 +1,54 @@
+<!-- NEW FILE: favorites.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Favorites | MLB Stat Tracker</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <style>
+    .favorites-container { max-width: 800px; margin: 2.5rem auto 0 auto; padding: 1.5rem; background: rgba(255,255,255,0.98); border-radius: 18px; box-shadow: 0 4px 24px rgba(10,35,66,0.13); }
+    .favorites-section { margin-bottom: 2.2rem; }
+    .favorites-section h2 { color: #0a2342; font-size: 1.2rem; font-weight: 800; margin-bottom: 1.1rem; }
+    .favorite-list { display: flex; flex-wrap: wrap; gap: 1.2rem; }
+    .favorite-card { background: #f6f8fa; border-radius: 10px; box-shadow: 0 1px 4px rgba(10,35,66,0.07); padding: 1rem 1.2rem; min-width: 180px; display: flex; flex-direction: column; align-items: flex-start; position: relative; }
+    .favorite-card .remove-btn { position: absolute; top: 8px; right: 8px; background: none; border: none; color: #e11d48; font-size: 1.2rem; cursor: pointer; }
+    .favorite-card .remove-btn:hover { color: #be123c; }
+    .favorite-card .favorite-title { font-weight: 700; color: #0a2342; font-size: 1.05rem; margin-bottom: 0.2rem; }
+    .favorite-card .favorite-meta { color: #41729f; font-size: 0.97rem; }
+    .favorite-card .favorite-stats { color: #222; font-size: 0.97rem; margin-top: 0.2rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="navbar-logo" onclick="window.location.href='index.html'" style="cursor:pointer">MLB Stat Tracker</div>
+      <ul class="navbar-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#divisionsSection">Teams</a></li>
+        <li><a href="players.html">Players</a></li>
+        <li><a href="favorites.html" class="active">Favorites</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <div class="favorites-container">
+      <div class="favorites-section">
+        <h2>Favorite Teams</h2>
+        <div class="favorite-list" id="favoriteTeams"></div>
+      </div>
+      <div class="favorites-section">
+        <h2>Favorite Players</h2>
+        <div class="favorite-list" id="favoritePlayers"></div>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <p>&copy; 2026 MLB Stat Tracker. All rights reserved.</p>
+  </footer>
+  <script src="data/players.js"></script>
+  <script src="data/mlbTeams.js"></script>
+  <script src="scripts/favorites.js"></script>
+  <script src="scripts/favorites-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+// Manages the favorites system (add/remove/display).

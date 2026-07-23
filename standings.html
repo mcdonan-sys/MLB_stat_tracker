@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MLB Standings</title>
+
+  <!-- LOCAL DATA -->
+  <script src="scripts/standings2025.js"></script>
+
+  <style>
+        .team-cell {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        }
+        .team-cell img {
+          width: 25px;
+          height: 25px;
+        }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0f2a44, #1e3a5f);
+      color: white;
+      text-align: center;
+    }
+
+    .header {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 20px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      text-align: center;
+      margin: 0;
+      width: 100%;
+      font-size: 2.5em;
+    }
+
+    .container {
+      padding: 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .card {
+      background: white;
+      color: black;
+      border-radius: 12px;
+      padding: 15px;
+      margin-top: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 8px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background: #f3f4f6;
+    }
+
+    .leader {
+      background: #e0f2fe;
+      font-weight: bold;
+    }
+
+    button {
+      margin: 20px;
+      padding: 10px 15px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      background: white;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<button onclick="goBack()">← Back</button>
+
+<div class="header">
+  <h1>MLB Standings (2025 Final)</h1>
+</div>
+
+<div class="container" id="standingsContainer"></div>
+
+<script>
+function goBack() {
+  window.location.href = "index.html";
+}
+
+function loadStandings() {
+    // Debug: show loaded data in console
+    console.log('standings2025 loaded:', standings2025);
+  const container = document.getElementById("standingsContainer");
+
+  // 🔥 SAFETY CHECK (prevents crash)
+  if (typeof standings2025 === "undefined") {
+    container.innerHTML = "<h2 style='color:red;'>Data file not loaded</h2>";
+    return;
+  }
+
+  container.innerHTML = "";
+
+  standings2025.forEach(div => {
+    let rows = "";
+
+    div.teams.forEach((team, index) => {
+      rows += `
+        <tr class="${index === 0 ? 'leader' : ''}">
+          <td class="team-cell">
+            <img src="https://a.espncdn.com/i/teamlogos/mlb/500/${team.abbr}.png" alt="${team.name}">
+            ${team.name}
+          </td>
+          <td>${team.wins}</td>
+          <td>${team.losses}</td>
+          <td>${team.pct}</td>
+          <td>${team.gb}</td>
+        </tr>
+      `;
+    });
+
+    container.innerHTML += `
+      <div class="card">
+        <h2>${div.division}</h2>
+        <table>
+          <tr>
+            <th>Team</th>
+            <th>W</th>
+            <th>L</th>
+            <th>PCT</th>
+            <th>GB</th>
+          </tr>
+          ${rows}
+        </table>
+      </div>
+    `;
+  });
+}
+
+loadStandings();
+</script>
+
+</body>
+</html>

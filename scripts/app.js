@@ -1,0 +1,1 @@
+// Main entry point for initializing the app and handling navigation.

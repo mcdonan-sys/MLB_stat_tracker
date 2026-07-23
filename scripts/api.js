@@ -1,0 +1,1 @@
+// Handles API requests to fetch MLB stats. Suggested place for MLB stats API integration.

@@ -1,0 +1,104 @@
+/* NEW FILE: styles/team-detail.css
+   Additional styles for team.html (Team Detail Page)
+   This file does NOT modify existing CSS. */
+
+.team-detail-hero {
+  background: linear-gradient(90deg, #0a2342 60%, #41729f 100%);
+  color: #fff;
+  text-align: center;
+  padding: 2.5rem 1rem 1.5rem 1rem;
+  box-shadow: 0 8px 48px rgba(10,35,66,0.18);
+  border-radius: 0 0 40px 40px;
+  border-bottom: 2px solid rgba(255,255,255,0.10);
+  margin-bottom: 2.5rem;
+}
+.team-detail-hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.team-stats-card {
+  background: rgba(255,255,255,0.98);
+  border-radius: 18px;
+  box-shadow: 0 4px 24px rgba(10,35,66,0.13);
+  padding: 2rem 2.5rem 1.5rem 2.5rem;
+  max-width: 400px;
+  width: 100%;
+  margin: 0 auto 2.5rem auto;
+  text-align: center;
+}
+.team-stats-card h3 {
+  color: #0a2342;
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin-bottom: 1.2rem;
+}
+.team-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.2rem 2.2rem;
+  font-size: 1.08rem;
+}
+.team-stats-grid span {
+  display: block;
+  color: #41729f;
+  font-size: 0.98rem;
+  margin-bottom: 0.2rem;
+}
+.team-stats-grid strong {
+  color: #0a2342;
+  font-size: 1.18rem;
+  font-weight: 700;
+}
+.team-roster-card {
+  background: rgba(255,255,255,0.98);
+  border-radius: 18px;
+  box-shadow: 0 4px 24px rgba(10,35,66,0.13);
+  padding: 1.5rem 2rem 1.2rem 2rem;
+  max-width: 400px;
+  width: 100%;
+  margin: 0 auto 2.5rem auto;
+  text-align: center;
+}
+.team-roster-card h3 {
+  color: #0a2342;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+.team-roster-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  align-items: flex-start;
+  margin: 0 auto;
+  max-width: 320px;
+}
+.roster-player {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 1.05rem;
+  color: #0a2342;
+  background: #f6f8fa;
+  border-radius: 8px;
+  padding: 0.4rem 0.9rem;
+  box-shadow: 0 1px 4px rgba(10,35,66,0.07);
+}
+.roster-player-name {
+  font-weight: 600;
+}
+.roster-player-pos {
+  color: #41729f;
+  font-weight: 500;
+}
+@media (max-width: 600px) {
+  .team-detail-hero {
+    padding: 1.2rem 0.2rem 1rem 0.2rem;
+    border-radius: 0 0 18px 18px;
+  }
+  .team-stats-card, .team-roster-card {
+    padding: 1.2rem 0.5rem 1rem 0.5rem;
+  }
+}

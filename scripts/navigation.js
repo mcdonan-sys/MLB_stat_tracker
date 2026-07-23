@@ -1,0 +1,1 @@
+// Handles navigation between pages (e.g., SPA routing or link handling).

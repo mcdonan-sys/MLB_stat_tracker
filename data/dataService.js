@@ -1,0 +1,1 @@
+// Handles loading mock data or switching to live API data.

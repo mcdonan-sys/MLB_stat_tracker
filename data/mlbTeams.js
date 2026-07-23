@@ -1,0 +1,35 @@
+// NEW FILE: data/mlbTeams.js
+// Full MLB teams array for consistent lookup across all pages
+
+const mlbTeams = [
+  { name: "Baltimore Orioles", city: "Baltimore", abbr: "bal", id: 110, division: "AL East" },
+  { name: "Boston Red Sox", city: "Boston", abbr: "bos", id: 111, division: "AL East" },
+  { name: "New York Yankees", city: "New York", abbr: "nyy", id: 147, division: "AL East" },
+  { name: "Tampa Bay Rays", city: "St. Petersburg", abbr: "tb", id: 139, division: "AL East" },
+  { name: "Toronto Blue Jays", city: "Toronto", abbr: "tor", id: 141, division: "AL East" },
+  { name: "Chicago White Sox", city: "Chicago", abbr: "cws", id: 145, division: "AL Central" },
+  { name: "Cleveland Guardians", city: "Cleveland", abbr: "cle", id: 114, division: "AL Central" },
+  { name: "Detroit Tigers", city: "Detroit", abbr: "det", id: 116, division: "AL Central" },
+  { name: "Kansas City Royals", city: "Kansas City", abbr: "kc", id: 118, division: "AL Central" },
+  { name: "Minnesota Twins", city: "Minneapolis", abbr: "min", id: 142, division: "AL Central" },
+  { name: "Houston Astros", city: "Houston", abbr: "hou", id: 117, division: "AL West" },
+  { name: "Los Angeles Angels", city: "Anaheim", abbr: "laa", id: 108, division: "AL West" },
+  { name: "Oakland Athletics", city: "Oakland", abbr: "oak", id: 133, division: "AL West" },
+  { name: "Seattle Mariners", city: "Seattle", abbr: "sea", id: 136, division: "AL West" },
+  { name: "Texas Rangers", city: "Arlington", abbr: "tex", id: 140, division: "AL West" },
+  { name: "Atlanta Braves", city: "Atlanta", abbr: "atl", id: 144, division: "NL East" },
+  { name: "Miami Marlins", city: "Miami", abbr: "mia", id: 146, division: "NL East" },
+  { name: "New York Mets", city: "New York", abbr: "nym", id: 121, division: "NL East" },
+  { name: "Philadelphia Phillies", city: "Philadelphia", abbr: "phi", id: 143, division: "NL East" },
+  { name: "Washington Nationals", city: "Washington", abbr: "wsh", id: 120, division: "NL East" },
+  { name: "Chicago Cubs", city: "Chicago", abbr: "chc", id: 112, division: "NL Central" },
+  { name: "Cincinnati Reds", city: "Cincinnati", abbr: "cin", id: 113, division: "NL Central" },
+  { name: "Milwaukee Brewers", city: "Milwaukee", abbr: "mil", id: 158, division: "NL Central" },
+  { name: "Pittsburgh Pirates", city: "Pittsburgh", abbr: "pit", id: 134, division: "NL Central" },
+  { name: "St. Louis Cardinals", city: "St. Louis", abbr: "stl", id: 138, division: "NL Central" },
+  { name: "Arizona Diamondbacks", city: "Phoenix", abbr: "ari", id: 109, division: "NL West" },
+  { name: "Colorado Rockies", city: "Denver", abbr: "col", id: 115, division: "NL West" },
+  { name: "Los Angeles Dodgers", city: "Los Angeles", abbr: "lad", id: 119, division: "NL West" },
+  { name: "San Diego Padres", city: "San Diego", abbr: "sd", id: 135, division: "NL West" },
+  { name: "San Francisco Giants", city: "San Francisco", abbr: "sf", id: 137, division: "NL West" }
+];
